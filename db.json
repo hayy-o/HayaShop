@@ -1,0 +1,43 @@
+{
+  "posts":[
+  {
+    "title": "Angular Basics",
+    "body": "Learning components, bindings, and directives.",
+    "id": 1,
+    "userid": 1,
+    "date": "2025-07-24T00:00:00.000Z",
+    "imgurl": "https://www.okaz.com.sa/uploads/images/2023/07/03/2129963.jpg",
+    "like": false,
+    "likes": 0,
+    "comments": []
+  },
+  {
+    "title": "Angular Basics",
+    "body": "Learning components, bindings, and directives.",
+    "id": 2,
+    "userid": 2,
+    "date": "2025-07-24T00:00:00.000Z",
+    "imgurl": "https://www.okaz.com.sa/uploads/images/2023/07/03/2129963.jpg",
+    "like": true,
+    "likes": 0,
+    "comments": []
+  }
+],
+"users":[
+
+    {
+      "id": 1,
+      "username": "maostafa tarek",
+      "imgurl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJqQNJt7Lz7TkAx-GvujbqXgpy0yrB0hhlGg&s",
+      "password": "123"
+    },
+    {
+      "id": 2,
+      "username": "mana ali",
+      "imgurl": "https://images.pexels.com/photos/45201/kitty-cat-kitten-pet-45201.jpeg",
+      "password": "356"
+    }
+  ]
+
+
+}

@@ -1,0 +1,9 @@
+<form [formGroup]="loginform" (ngSubmit)="login()">
+   <label>Username</label>
+   <input type="text" formControlName="username">
+  <label>Email</label>
+    <input type="email" formControlName="email">
+   <label>Password</label>
+  <input type="password" formControlName="password">
+</form>
+

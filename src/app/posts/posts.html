@@ -1,0 +1,61 @@
+  <div *ngIf=" !showform">
+      <div class="card-grid">
+  <div class="card"*ngFor="let post of displayPosts">
+  <app-user [userid]="post.userid" [createdate]="post.date"> </app-user>
+  <div class="card-header" >
+    <h3>{{post.title}}</h3>
+  </div>
+   <img [src]="post.imgurl" class="card-img-top"/>
+  <div class="card-body">
+    <p> {{post.body}}</p>
+  </div>
+  <button class="btn btn-danger"
+  (click)="deletePost(post.id)"> delete this post</button>
+<button class="btn"
+  [ngClass]="{
+    'btn-primary': post.like,
+    'btn-outline-dark': !post.like
+  }" (click)="likecounter(post)">
+  Like {{post.likes}}
+</button>
+ <div class="comment-section">
+        <div class="input-group">
+          <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="comment"
+          placeholder="Write a comment..."
+          />
+      <button class="btn btn-success" (click)="addcoment(post)">
+        <i class="bi bi-send"></i>
+      </button>
+      </div>
+       <h6>Comments:</h6>
+      <ul class="list-group">
+        <li *ngFor="let comment of post.comments"class="list-group-item">{{comment}}</li>
+      </ul>
+</div>
+</div>
+  </div>
+  </div>
+
+
+<div class="form-container">
+  <form (ngSubmit)="addpost()"*ngIf="showform">
+      <label>Title</label>
+      <input type="text" name="title"  required  [(ngModel)]="newPost.title" #title="ngModel" />
+      <div *ngIf="title.invalid&&title.touched" class="error">Title is required</div>
+      <label>Body</label>
+      <textarea name="body" required [(ngModel)]="newPost.body" #body="ngModel"></textarea>
+      <div *ngIf="body.invalid && body.touched" class="error">body is required</div>
+       <label>Image URL</label>
+       <input type="url"  name="imageUrl" required [(ngModel)]="newPost.imgurl" #imageUrl="ngModel">
+       <div *ngIf="imageUrl.invalid && imageUrl.touched" class="error">url is required</div>
+        <label>ID</label>
+         <input type="number" name="userid" required [(ngModel)]="newPost.userid" />
+         <button type="submit"> Submit to add new post</button>
+  </form>
+</div>
+<button (click)="toggleForm()">{{showform?'hiddenform':'addnewpost'}}</button>
+
+
